@@ -14,6 +14,7 @@ export const vendors: Vendor[] = [
   { slug: "ctre", name: "CTRE", platform: "shopify", url: "https://store.ctr-electronics.com", icon: "/vendors/ctre.png" },
   { slug: "lastanvil", name: "Last Anvil", platform: "shopify", url: "https://lastanvil.com", icon: "/vendors/lastanvil.png" },
   { slug: "limelight", name: "Limelight", platform: "shopify", url: "https://limelightvision.io", icon: "/vendors/limelight.png" },
+  { slug: "lumyn", name: "Lumyn Labs", platform: "shopify", url: "https://lumynlabs.com", icon: "/vendors/lumyn.png" },
   { slug: "rev", name: "REV Robotics", platform: "rev", url: "https://dashboard.revrobotics.com/feeds/usa/products.json", icon: "/vendors/rev.ico" },
   { slug: "sds", name: "Swerve Drive Specialties", platform: "shopify", url: "https://www.swervedrivespecialties.com", icon: "/vendors/sds.png" },
   { slug: "swyft", name: "Swyft Robotics", platform: "shopify", url: "https://shop.swyftrobotics.com", icon: "/vendors/swyft.png" },
