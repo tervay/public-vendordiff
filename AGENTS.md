@@ -20,6 +20,8 @@ This is a public site at https://vendordiff.com. It checks FRC vendor catalogs e
 - **Drizzle ORM** for the schema, queries and migrations (`drizzle/`).
 - **Recharts** for the price chart. Tailwind 4 for styling, using color tokens defined in `src/app/globals.css`.
 - **Vitest** for tests, which run against a local Postgres in Docker (`compose.yaml`, port 54329).
+- **pnpm** as the package manager, because `@tervay/analytics` installs from a GitHub subdirectory (`#<commit>&path:/packages/client`), which only pnpm supports.
+- **`@tervay/analytics`** for privacy-friendly analytics. `src/lib/analytics.ts` creates it and declares the custom events; `src/instrumentation-client.ts` imports it so it starts once, in the browser only. Pageviews, navigation, outbound clicks, engagement and Web Vitals are automatic. Custom events carry no PII or typed text. The server accepts only vendordiff.com and www.vendordiff.com, so previews and localhost get a 403.
 
 ## Free-tier limits that shape the design
 
@@ -136,7 +138,7 @@ Conventions:
 
 - `vercel env pull` writes the **production** Supabase credentials to `.env.local`.
 - `.env.development.local` points `next dev` at the local Docker database and takes priority over `.env.local` during development.
-- `npm run db:migrate` reads `.env.local`, so it targets **production** unless you set `POSTGRES_URL_NON_POOLING` yourself.
+- `pnpm db:migrate` reads `.env.local`, so it targets **production** unless you set `POSTGRES_URL_NON_POOLING` yourself.
 - Preview deployments share the production database, but only production runs the cron jobs.
 
 ## Not built yet

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import type { EventType, WebhookType } from "@/db/schema";
+import { analytics } from "@/lib/analytics";
 import { eventLabels, webhookTypeLabels } from "@/lib/format";
 import type { FormState, FormValues } from "@/lib/webhook-actions";
 import { vendors } from "@/vendors";
@@ -30,7 +31,7 @@ export function WebhookForm({ action, webhook: saved = defaults, submitLabel }: 
   const [type, setType] = useState(webhook.type);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} onSubmit={() => analytics.track("webhook_submit", { type, new: saved === defaults })} className="space-y-4">
       <div className="flex flex-wrap gap-2">
         <select name="type" defaultValue={webhook.type} onChange={(e) => setType(e.target.value)} className={fieldClass}>
           {webhookTypes.map((type) => (
@@ -109,7 +110,7 @@ export function TestButton({ action }: { action: Action }) {
   const [state, formAction, pending] = useActionState(action, null);
 
   return (
-    <form action={formAction} className="flex items-center gap-2">
+    <form action={formAction} onSubmit={() => analytics.track("webhook_test")} className="flex items-center gap-2">
       <button disabled={pending} className="text-sm text-muted hover:text-foreground disabled:opacity-50">
         {pending ? "Sending…" : "Send test"}
       </button>
