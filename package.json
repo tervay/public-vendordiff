@@ -2,6 +2,7 @@
   "name": "public-vendordiff",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.8.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -25,6 +26,7 @@
     "recharts": "^3.10.1"
   },
   "devDependencies": {
+    "@next/env": "16.3.8",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24.19.1",
     "@types/react": "^19",
