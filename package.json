@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.7",
-    "@tervay/analytics": "github:tervay/analytics#0ddb41af70dde6bab14327457865d1c276712a37&path:/packages/client",
+    "@tervay/analytics": "github:tervay/analytics#b205508620205fde410703f569a9c102f34bbdea&path:/packages/client",
     "better-auth": "^1.7.7",
     "drizzle-orm": "^0.45.3",
     "next": "16.3.8",
